@@ -1,0 +1,30 @@
+0 verbose cli D:\node\node.exe C:\Users\risha\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.1
+2 info using node@v22.20.0
+3 silly config load:file:C:\Users\risha\AppData\Roaming\npm\node_modules\npm\npmrc
+4 silly config load:file:D:\.npmrc
+5 silly config load:file:C:\Users\risha\.npmrc
+6 silly config load:file:d:\data_marketplace\npm_global\etc\npmrc
+7 verbose title npm exec create-vite@latest datamarket-frontend --template react-ts
+8 verbose argv "exec" "--yes" "--" "create-vite@latest" "datamarket-frontend" "--template" "react-ts"
+9 verbose logfile logs-max:10 dir:d:\data_marketplace\npm_cache\_logs\2026-03-15T10_18_16_882Z-
+10 verbose logfile d:\data_marketplace\npm_cache\_logs\2026-03-15T10_18_16_882Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 http fetch GET 200 https://registry.npmjs.org/create-vite 3560ms (cache miss)
+14 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+15 verbose Could not read global path d:\data_marketplace\npm_global, ignoring
+16 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+17 silly idealTree buildDeps
+18 silly fetch manifest create-vite@9.0.2
+19 silly packumentCache full:https://registry.npmjs.org/create-vite cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/create-vite 153ms (cache miss)
+21 silly packumentCache full:https://registry.npmjs.org/create-vite set size:undefined disposed:false
+22 silly placeDep ROOT create-vite@9.0.2 OK for:  want: 9.0.2
+23 silly reify moves {}
+24 silly audit bulk request { 'create-vite': [ '9.0.2' ] }
+25 http cache create-vite@https://registry.npmjs.org/create-vite/-/create-vite-9.0.2.tgz 0ms (cache hit)
+26 silly tarball no local data for create-vite@https://registry.npmjs.org/create-vite/-/create-vite-9.0.2.tgz. Extracting by manifest.
+27 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 394ms
+28 silly audit report {}
+29 http fetch GET 200 https://registry.npmjs.org/create-vite/-/create-vite-9.0.2.tgz 1194ms (cache miss)

@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  SELLER
+  BUYER
+}
+
+enum DatasetStatus {
+  DRAFT
+  PENDING_APPROVAL
+  PUBLISHED
+  ARCHIVED
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id                String    @id @default(uuid())
+  email             String    @unique
+  password_hash     String
+  name              String
+  role              Role      @default(BUYER)
+  avatar_url        String?
+  is_verified       Boolean   @default(false)
+  stripe_account_id String?
+  created_at        DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
+
+  datasets          Dataset[]
+  transactions      Transaction[]
+}
+
+model Dataset {
+  id            String        @id @default(uuid())
+  title         String
+  description   String        @db.Text
+  category      String
+  price         Decimal       @db.Decimal(10, 2)
+  file_url      String
+  sample_url    String?
+  status        DatasetStatus @default(DRAFT)
+  total_rows    Int
+  file_format   String        // e.g., CSV, JSON, ZIP
+  license_type  String
+  downloads     Int           @default(0)
+  rating        Decimal?      @db.Decimal(3, 2)
+  version       String        @default("1.0.0")
+  quality_score Int?
+  created_at    DateTime      @default(now())
+  updated_at    DateTime      @updatedAt
+
+  seller_id     String
+  seller        User          @relation(fields: [seller_id], references: [id])
+  transactions  Transaction[]
+}
+
+model Transaction {
+  id              String            @id @default(uuid())
+  amount          Decimal           @db.Decimal(10, 2)
+  platform_fee    Decimal           @db.Decimal(10, 2)
+  seller_earning  Decimal           @db.Decimal(10, 2)
+  payment_gateway String            // 'stripe' or 'razorpay'
+  payment_id      String?           // external payment ID
+  status          TransactionStatus @default(PENDING)
+  created_at      DateTime          @default(now())
+  updated_at      DateTime          @updatedAt
+
+  buyer_id        String
+  buyer           User              @relation(fields: [buyer_id], references: [id])
+  dataset_id      String
+  dataset         Dataset           @relation(fields: [dataset_id], references: [id])
+}

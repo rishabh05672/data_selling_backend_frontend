@@ -1,0 +1,17 @@
+0 verbose cli D:\node\node.exe C:\Users\risha\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.1
+2 info using node@v22.20.0
+3 silly config load:file:C:\Users\risha\AppData\Roaming\npm\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\risha\.npmrc
+5 silly config load:file:C:\Users\risha\AppData\Roaming\npm\etc\npmrc
+6 verbose title npm config delete cache
+7 verbose argv "config" "delete" "cache" "--global"
+8 verbose logfile logs-max:10 dir:d:\data_marketplace\npm_cache\_logs\2026-03-15T10_14_49_321Z-
+9 verbose logfile d:\data_marketplace\npm_cache\_logs\2026-03-15T10_14_49_321Z-debug-0.log
+10 silly logfile done cleaning log files
+11 verbose cwd D:\data_marketplace
+12 verbose os Windows_NT 10.0.26200
+13 verbose node v22.20.0
+14 verbose npm  v11.6.1
+15 verbose exit 0
+16 info ok
